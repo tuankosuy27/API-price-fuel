@@ -112,10 +112,13 @@ async function bootstrap() {
   // [JOBS] Khởi động tác vụ cào dữ liệu nền và cron.
   startJobs(config, logger);
 
+  // LẤY PORT TỪ RENDER HOẶC TỪ CONFIG (Local)
+  const PORT = process.env.PORT || config.port || 3000;
+
   // [MÁY CHỦ] Dựng HTTP server và WebSocket.
-  const server = app.listen(config.port, () => {
-    logger.info(`[Bootstrap] Server đang chạy tại http://localhost:${config.port}`);
-    logger.info(`[Bootstrap] API: http://localhost:${config.port}/api/fuel-prices`);
+  // Thêm '0.0.0.0' để Render có thể kết nối từ bên ngoài vào
+  const server = app.listen(PORT, '0.0.0.0', () => {
+    logger.info(`[Bootstrap] Server đang chạy trên cổng: ${PORT}`);
   });
 
   initWebSocketServer(server, logger);

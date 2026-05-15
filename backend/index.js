@@ -16,6 +16,8 @@
 require('dotenv').config();
 
 const express = require('express');
+const app = express();
+app.set('trust proxy', 1); // Thêm dòng này để Render chấp nhận kết nối
 const cors = require('cors');
 const compression = require('compression');
 const helmet = require('helmet');
